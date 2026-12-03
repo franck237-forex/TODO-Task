@@ -27,9 +27,17 @@ app.use(helmet());
 app.use(compression());
 app.use(morgan('dev'));
 
-// CORS strict — autorise seulement le frontend déployé
+// CORS strict — autorise le frontend déployé + les origins de dev
+// CLIENT_URL (env) peut lister plusieurs origins (séparées par des virgules)
+const clientOrigins = (process.env.CLIENT_URL || '')
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean);
+
 app.use(cors({
     origin: [
+        ...clientOrigins,
+        'https://todo-app-frontend-m9nha08pz-to-do-list15.vercel.app',
         'https://todo-app-frontend-btem.vercel.app',
         'https://todo-app-9vop.vercel.app',
         'http://localhost:3000',
