@@ -1,0 +1,74 @@
+# ===========================================================
+#  Render Blueprint — Backend To-Do App
+#  Fichier de déploiement pour Render (infrastructure as code)
+#  Ce fichier décrit le service backend. Il est lu par Render
+#  lors de la création/du déploiement du service.
+# ===========================================================
+
+# Nom du service
+name: todo-backend
+
+# Type de service : Web Service (application web)
+type: web
+
+# Dossier racine du backend (les fichiers de l'app sont dans /backend)
+rootDir: backend
+
+# Runtime
+runtime: node
+
+# Commande de build : installe les dépendances
+buildCommand: npm install
+
+# Commande de démarrage du serveur
+startCommand: npm start
+
+# Port sur lequel le serveur écoute
+port: 5000
+
+# Indique que le service est mono-instance (free tier)
+plan: free
+
+# ===========================================================
+#  Variables d'environnement (secrets & configuration)
+#  Ces variables NE SONT PAS dans le code — elles sont hébergées
+#  par Render et ne sont jamais committées (protégées)
+# ===========================================================
+envVars:
+  # --- Base de données ---
+  - key: MONGO_URI
+    value: mongodb+srv://arthurhacker90_db_user:c05tJ3qPjyaOGpWp@todo-list.je2h2jq.mongodb.net/todolist?retryWrites=true&w=majority
+
+  # --- Authentification JWT ---
+  - key: JWT_SECRET
+    value: c3af48381f8d81573fe69191854e951195ccf53e1300cac1800c7e51e1284c16f72b8ba76559cfff719bc8d1f5ab804e
+  - key: JWT_EXPIRES_IN
+    value: 7d
+
+  # --- Admin ---
+  - key: ADMIN_EMAIL
+    value: admin@todo-app.com
+
+  # --- Serveur ---
+  - key: PORT
+    value: "5000"
+
+  # --- Email (OTP) — Gmail SMTP ---
+  - key: EMAIL_PROVIDER
+    value: gmail
+  - key: GMAIL_USER
+    value: arthurhacker90@gmail.com
+  - key: GMAIL_APP_PASSWORD
+    value: gthw brom guwz gfiw
+  - key: MAIL_FROM
+    value: To-Do App <arthurhacker90@gmail.com>
+
+  # --- CORS — autorise le frontend déployé (Vercel) ---
+  - key: CLIENT_URL
+    value: https://to-do-app-eta-six.vercel.app
+
+# ===========================================================
+#  MongoDB Atlas — autoriser l'IP de Render
+#  (à faire manuellement dans l'interface Atlas :
+#   Network Access -> 0.0.0.0/0)
+# ===========================================================
